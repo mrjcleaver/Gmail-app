@@ -1,0 +1,33 @@
+{
+  "timeZone": "America/Toronto",
+  "runtimeVersion": "V8",
+  "exceptionLogging": "STACKDRIVER",
+  "dependencies": {
+    "enabledAdvancedServices": [
+      { "userSymbol": "AdminDirectory", "serviceId": "admin", "version": "directory_v1" },
+      { "userSymbol": "Gmail", "serviceId": "gmail", "version": "v1" }
+    ]
+  },
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/gmail.addons.execute",
+    "https://www.googleapis.com/auth/gmail.addons.current.action.compose",
+    "https://www.googleapis.com/auth/gmail.addons.current.message.metadata",
+    "https://www.googleapis.com/auth/gmail.compose",
+    "https://www.googleapis.com/auth/admin.directory.group.readonly",
+    "https://www.googleapis.com/auth/admin.directory.group.member.readonly",
+    "https://www.googleapis.com/auth/userinfo.email"
+  ],
+  "addOns": {
+    "common": {
+      "name": "Groups BCC Mailer",
+      "logoUrl": "https://www.gstatic.com/images/icons/material/system/1x/group_black_48dp.png",
+      "homepageTrigger": { "runFunction": "onHomepage", "enabled": true }
+    },
+    "gmail": {
+      "composeTrigger": {
+        "selectActions": [{ "text": "BCC group members", "runFunction": "onCompose" }],
+        "draftAccess": "METADATA"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "groups-bcc-mailer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gmail add-on: BCC the individual members of Google Groups",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "test": "vitest run",
+    "push": "npm run build && clasp push --force",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@google/clasp": "^2.4.2",
+    "@types/google-apps-script": "^1.0.83",
+    "@types/node": "^22.10.2",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}
