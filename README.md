@@ -18,12 +18,13 @@ Requirements: see [Requirements.md](Requirements.md).
 
    ```bash
    npm install
-   npx clasp login --no-localhost        # follow the link, paste the code back
-   npx clasp create --type standalone --title "Groups BCC Mailer" --rootDir dist
+   npx clasp login --no-localhost        # open the link; when the browser lands on a
+                                         # failing localhost page, paste that whole URL back
+   npx clasp create-script --type standalone --title "Groups BCC Mailer" --rootDir dist
    npm run push                          # builds, tests types, uploads dist/ to Apps Script
    ```
 
-3. `npx clasp open` (or open the project at <https://script.google.com>), then choose **Deploy → Test deployments → Install** (application: *Google Workspace Add-on*).
+3. `npx clasp open-script` (or open the project at <https://script.google.com>), then choose **Deploy → Test deployments → Install** (application: *Google Workspace Add-on*).
 4. Reload Gmail. The first time you use the add-on, Google asks you to authorize it.
 
 ## Use it
